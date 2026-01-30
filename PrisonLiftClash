@@ -1,0 +1,25 @@
+--// GUI
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "ExecuteGUI"
+gui.Parent = player:WaitForChild("PlayerGui")
+gui.ResetOnSpawn = false
+
+local button = Instance.new("TextButton")
+button.Parent = gui
+button.Size = UDim2.new(0, 90, 0, 35)
+button.Position = UDim2.new(0.05, 0, 0.5, 0)
+button.Text = "Execute"
+button.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.BorderSizePixel = 0
+button.Font = Enum.Font.GothamBold
+button.TextSize = 14
+button.Active = true
+button.Draggable = true
+
+--// Script original (SIN MODIFICAR)
+button.MouseButton1Click:Connect(function()
+    game:GetService("ReplicatedStorage"):FindFirstChild("E&F").Offline.GetOfflineCoins:FireServer(9e300)
+    game:GetService("ReplicatedStorage")["E&F"].Eco.AddEcoRE:FireServer("coin", 9e300, "Stage")
+end)
